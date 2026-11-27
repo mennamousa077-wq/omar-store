@@ -1,0 +1,1580 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omar Store — نظام إدارة المبيعات والسنترال</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-deep': '#0F172A',
+        'navy-surface': '#1E293B',
+        'navy-border': '#334155',
+        'royal-blue': '#2563EB',
+        'royal-blue-bright': '#3B82F6',
+        'royal-blue-tint': '#EFF6FF',
+        'slate-canvas': '#F8FAFC',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#495C95',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBEAFE',
+        'light-on-secondary-container': '#1E3A8A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#93C5FD',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cairo"', 'sans-serif'],
+        'headline': ['"Cairo"', 'sans-serif'],
+        'title': ['"Cairo"', 'sans-serif'],
+        'body': ['"Cairo"', 'sans-serif'],
+        'label': ['"Cairo"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-royal-blue selection:text-light-on-primary">
+
+  <div id="app-root" class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Right-Aligned RTL Sidebar -->
+    <aside id="sidebar" class="w-full lg:w-72 shrink-0 bg-navy-deep text-light-inverse-on-surface border-l border-navy-border flex flex-col min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Brand Header -->
+      <div class="p-gutter-md border-b border-navy-border flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-md bg-royal-blue flex items-center justify-center text-light-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">smartphone</span>
+          </div>
+          <div>
+            <h1 class="font-headline text-title-lg text-light-inverse-on-surface leading-tight" data-design-text-token="title-lg">Omar Store</h1>
+            <p class="font-label text-label-sm text-light-inverse-primary" data-design-text-token="label-sm">نظام إدارة السنترال والموبايل</p>
+          </div>
+        </div>
+        <button id="mobile-menu-btn" type="button" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-light-inverse-on-surface hover:bg-navy-surface" aria-label="القائمة">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+
+      <!-- Navigation List -->
+      <nav id="sidebar-nav" class="flex-1 p-gutter-sm flex flex-col gap-gutter-xs overflow-y-auto">
+        <!-- Rendered dynamically by JS -->
+      </nav>
+
+      <!-- Sidebar Footer Status -->
+      <div class="p-gutter-md border-t border-navy-border bg-navy-surface">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-sm text-light-inverse-primary" data-design-text-token="label-sm">حالة الحفظ التلقائي</span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-navy-deep text-light-inverse-on-surface font-label text-label-sm" data-design-text-token="label-sm">
+            <span class="w-2 h-2 rounded-full bg-royal-blue-bright"></span>
+            متصل محلياً
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0 bg-light-surface">
+      <!-- Sticky Top Global Header & Barcode Scanner Bar -->
+      <header class="sticky top-0 z-30 bg-navy-surface text-light-inverse-on-surface border-b border-navy-border px-gutter-lg py-gutter-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span id="header-dept-icon" class="material-symbols-outlined text-royal-blue-bright text-[24px]">dashboard</span>
+            <div>
+              <h2 id="header-dept-title" class="font-headline text-title-lg text-light-inverse-on-surface" data-design-text-token="title-lg">الإدارة</h2>
+              <p id="header-dept-subtitle" class="font-label text-label-sm text-light-inverse-primary" data-design-text-token="label-sm">ملخص الأقسام والأرصدة المستقلة</p>
+            </div>
+          </div>
+
+          <!-- Persistent Global Barcode Scanner Input -->
+          <form id="global-barcode-form" class="flex-1 max-w-xl flex items-center gap-gutter-sm">
+            <div class="relative flex-1 flex items-center">
+              <span class="material-symbols-outlined absolute right-3 text-royal-blue-bright text-[20px]" aria-hidden="true">qr_code_scanner</span>
+              <input id="global-barcode-input" type="text" placeholder="إدخال / مسح الباركود للبيع السريع أو الإضافة..." autocomplete="off" class="w-full rounded bg-navy-deep border border-navy-border pr-10 pl-gutter-md py-2 font-mono text-mono-md text-light-inverse-on-surface placeholder:text-light-outline focus:border-royal-blue-bright focus:ring-1 focus:ring-royal-blue-bright">
+            </div>
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded bg-royal-blue text-light-on-primary hover:bg-royal-blue-bright transition-colors duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">barcode_reader</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">مسح / تنفيذ</span>
+            </button>
+          </form>
+        </div>
+      </header>
+
+      <!-- Dynamic Page Content -->
+      <main id="main-content" class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- Rendered dynamically by JS -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Container -->
+  <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-navy-deep/60 flex items-center justify-center p-gutter-md">
+    <div id="modal-panel" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg shadow-xl w-full max-w-lg overflow-hidden">
+      <!-- Rendered dynamically by JS -->
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-gutter-sm pointer-events-none"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'omar_store_pos_v1';
+
+      const DEPARTMENTS = [
+        { id: 'overview', name: 'الإدارة', subtitle: 'الملخص التنفيذي ومقارنة الأقسام', icon: 'analytics', type: 'overview' },
+        { id: 'accessories', name: 'الإكسسوارات', subtitle: 'مخزون ومبيعات الإكسسوارات العامة', icon: 'devices_other', type: 'inventory' },
+        { id: 'mobiles_inventory', name: 'الموبايلات', subtitle: 'مخزون الأجهزة والهواتف الذكية', icon: 'phone_android', type: 'mobiles_inv' },
+        { id: 'mobiles_sales', name: 'مبيعات التليفونات', subtitle: 'سجل وفواتير مبيعات الهواتف', icon: 'point_of_sale', type: 'mobiles_sales' },
+        {
+          id: 'chargers_cables',
+          name: 'تسجيل البضاعة - الشواحن والوصلات',
+          shortName: 'الشواحن والوصلات',
+          subtitle: 'إدارة مخزون ومبيعات الشواحن والوصلات',
+          icon: 'cable',
+          type: 'tabbed_inventory',
+          tabs: ['شاحن', 'رأس شاحن', 'وصلة شحن عريضة', 'وصلة شحن عادية', 'وصلة شحن رفيعة']
+        },
+        {
+          id: 'headphones',
+          name: 'قسم السماعات',
+          subtitle: 'إدارة مخزون ومبيعات السماعات',
+          icon: 'headphones',
+          type: 'tabbed_inventory',
+          tabs: ['سماعة جلدة', 'سماعة عضم', 'سماعة بلوتوث']
+        },
+        {
+          id: 'speakers',
+          name: 'قسم الصبات',
+          subtitle: 'إدارة مخزون ومبيعات الصبات والسماعات الكبيرة',
+          icon: 'speaker',
+          type: 'tabbed_inventory',
+          tabs: ['صب صغير', 'صب وسط', 'صب كبير']
+        }
+      ];
+
+      function createInitialState() {
+        const depts = {};
+        ['accessories', 'mobiles_inventory', 'mobiles_sales', 'chargers_cables', 'headphones', 'speakers'].forEach(id => {
+          depts[id] = {
+            capital: 0,
+            drawer: 0,
+            profit: 0,
+            items: [],
+            drawerLogs: []
+          };
+        });
+
+        const vodafoneLines = [];
+        for (let i = 1; i <= 18; i++) {
+          vodafoneLines.push({
+            id: 'vf_' + i,
+            index: i,
+            name: 'خط رقم ' + i,
+            phoneNumber: '',
+            capital: 0,
+            drawer: 0,
+            profit: 0,
+            transactions: [],
+            drawerLogs: []
+          });
+        }
+
+        return {
+          activePage: 'overview',
+          activeSubTab: '',
+          vfMenuExpanded: false,
+          departments: depts,
+          vodafoneLines: vodafoneLines
+        };
+      }
+
+      let memoryFallbackState = null;
+
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.departments && Array.isArray(parsed.vodafoneLines) && parsed.vodafoneLines.length === 18) {
+              return parsed;
+            }
+          }
+        } catch (e) {
+          if (memoryFallbackState) return memoryFallbackState;
+        }
+        const init = createInitialState();
+        memoryFallbackState = init;
+        return init;
+      }
+
+      function saveState() {
+        memoryFallbackState = state;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Sandboxed iframe fallback: keep in memory
+        }
+      }
+
+      let state = loadState();
+
+      function fmt(num) {
+        const n = Number(num) || 0;
+        return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ج.م';
+      }
+
+      function esc(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function uid() {
+        return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function showToast(message, tone = 'info') {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        const bgClass = tone === 'success'
+          ? 'bg-success text-on-success'
+          : tone === 'error'
+          ? 'bg-light-error text-light-on-error'
+          : 'bg-navy-deep text-light-inverse-on-surface border border-navy-border';
+        el.className = `pointer-events-auto px-gutter-md py-gutter-sm rounded-md shadow-lg font-label text-label-md flex items-center gap-gutter-sm ${bgClass}`;
+        el.innerHTML = `<span class="material-symbols-outlined text-[18px]">${tone === 'success' ? 'check_circle' : tone === 'error' ? 'error' : 'info'}</span><span>${esc(message)}</span>`;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.remove();
+        }, 3200);
+      }
+
+      function calcStockValue(deptId) {
+        const dept = state.departments[deptId];
+        if (!dept || !Array.isArray(dept.items)) return 0;
+        if (deptId === 'mobiles_sales') return 0;
+        return dept.items.reduce((sum, item) => sum + ((Number(item.purchasePrice) || 0) * (Number(item.qty) || 0)), 0);
+      }
+
+      function getCurrentDeptMeta() {
+        if (state.activePage.startsWith('vf_')) {
+          const line = state.vodafoneLines.find(l => l.id === state.activePage);
+          return {
+            id: line.id,
+            name: `فودافون كاش — ${line.name}`,
+            subtitle: line.phoneNumber ? `رقم الخط: ${line.phoneNumber}` : 'خط مستقل برصيد محفظة ودرج نقدية منفصل',
+            icon: 'sim_card',
+            type: 'vodafone_line',
+            line: line
+          };
+        }
+        return DEPARTMENTS.find(d => d.id === state.activePage) || DEPARTMENTS[0];
+      }
+
+      function navigateTo(pageId) {
+        state.activePage = pageId;
+        const meta = getCurrentDeptMeta();
+        if (meta && meta.tabs && meta.tabs.length > 0) {
+          state.activeSubTab = meta.tabs[0];
+        } else {
+          state.activeSubTab = '';
+        }
+        saveState();
+        render();
+      }
+
+      function renderSidebar() {
+        const nav = document.getElementById('sidebar-nav');
+        let html = '';
+
+        DEPARTMENTS.forEach(dept => {
+          const isActive = state.activePage === dept.id;
+          const btnClass = isActive
+            ? 'bg-royal-blue text-light-on-primary'
+            : 'text-light-inverse-on-surface hover:bg-navy-surface';
+          html += `
+            <button
+              type="button"
+              data-nav-id="${dept.id}"
+              class="w-full flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-right transition-colors duration-state-change ${btnClass}"
+            >
+              <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">${dept.icon}</span>
+              <span class="font-label text-label-md flex-1 truncate" data-design-text-token="label-md">${esc(dept.shortName || dept.name)}</span>
+            </button>
+          `;
+
+          // Insert Vodafone Cash expandable menu right after Mobile Sales (index 3)
+          if (dept.id === 'mobiles_sales') {
+            const isVfActive = state.activePage.startsWith('vf_');
+            html += `
+              <div class="flex flex-col gap-gutter-xs">
+                <button
+                  type="button"
+                  id="vf-toggle-btn"
+                  class="w-full flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-right transition-colors duration-state-change ${isVfActive ? 'bg-navy-surface text-light-inverse-primary border border-royal-blue' : 'text-light-inverse-on-surface hover:bg-navy-surface'}"
+                >
+                  <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">account_balance_wallet</span>
+                  <span class="font-label text-label-md flex-1" data-design-text-token="label-md">فودافون كاش - 18 خط</span>
+                  <span class="material-symbols-outlined text-[18px] transition-transform duration-state-change ${state.vfMenuExpanded ? 'rotate-180' : ''}">expand_more</span>
+                </button>
+                <div class="${state.vfMenuExpanded ? 'flex' : 'hidden'} flex-col gap-1 pr-gutter-md border-r border-navy-border mr-gutter-md max-h-64 overflow-y-auto">
+                  ${state.vodafoneLines.map(line => {
+                    const activeLine = state.activePage === line.id;
+                    return `
+                      <button
+                        type="button"
+                        data-nav-id="${line.id}"
+                        class="w-full flex items-center justify-between gap-gutter-xs px-gutter-sm py-1.5 rounded text-right transition-colors duration-state-change ${activeLine ? 'bg-royal-blue text-light-on-primary' : 'text-light-inverse-on-surface hover:bg-navy-surface'}"
+                      >
+                        <span class="font-label text-label-sm" data-design-text-token="label-sm">${esc(line.name)}</span>
+                        <span class="font-mono text-label-sm tabular-nums opacity-80">${Number(line.capital).toFixed(0)}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }
+        });
+
+        nav.innerHTML = html;
+
+        nav.querySelectorAll('[data-nav-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            navigateTo(btn.getAttribute('data-nav-id'));
+          });
+        });
+
+        const vfBtn = document.getElementById('vf-toggle-btn');
+        if (vfBtn) {
+          vfBtn.addEventListener('click', () => {
+            state.vfMenuExpanded = !state.vfMenuExpanded;
+            saveState();
+            renderSidebar();
+          });
+        }
+      }
+
+      function renderFinancialStrip(config) {
+        // config: { entityType: 'dept'|'vf', entityId, capital, secondaryLabel, secondaryValue, drawer, profit }
+        return `
+          <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">${esc(config.capitalLabel || 'رأس مال القسم')}</h3>
+                <span class="material-symbols-outlined text-royal-blue text-[20px]">account_balance</span>
+              </header>
+              <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">${fmt(config.capital)}</p>
+              <div class="pt-gutter-xs border-t border-light-outline-variant">
+                <button type="button" data-action="edit-capital" data-entity-type="${config.entityType}" data-entity-id="${config.entityId}" class="inline-flex items-center gap-1 font-label text-label-sm text-royal-blue hover:underline">
+                  <span class="material-symbols-outlined text-[16px]">edit</span>
+                  <span data-design-text-token="label-sm">تعديل رأس المال</span>
+                </button>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">${esc(config.secondaryLabel)}</h3>
+                <span class="material-symbols-outlined text-light-secondary text-[20px]">inventory_2</span>
+              </header>
+              <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">${fmt(config.secondaryValue)}</p>
+              <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">${esc(config.secondaryHint || 'محسوب تلقائياً')}</p>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">${esc(config.drawerLabel || 'درج النقدية المستقل')}</h3>
+                <span class="material-symbols-outlined text-success text-[20px]">point_of_sale</span>
+              </header>
+              <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">${fmt(config.drawer)}</p>
+              <div class="pt-gutter-xs border-t border-light-outline-variant">
+                <button type="button" data-action="drawer-move" data-entity-type="${config.entityType}" data-entity-id="${config.entityId}" class="inline-flex items-center gap-1 font-label text-label-sm text-royal-blue hover:underline">
+                  <span class="material-symbols-outlined text-[16px]">swap_vert</span>
+                  <span data-design-text-token="label-sm">حركة الدرج - سحب/إيداع</span>
+                </button>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">صافي الربح</h3>
+                <span class="material-symbols-outlined text-success text-[20px]">trending_up</span>
+              </header>
+              <p class="font-headline text-headline-lg text-success tabular-nums" data-design-text-token="headline-lg">${fmt(config.profit)}</p>
+              <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">خاص بهذا القسم فقط</p>
+            </article>
+          </section>
+        `;
+      }
+
+      function renderOverviewPage() {
+        const deptOrder = ['accessories', 'mobiles_inventory', 'mobiles_sales', 'chargers_cables', 'headphones', 'speakers'];
+        let totalCapital = 0;
+        let totalStock = 0;
+        let totalDrawer = 0;
+        let totalProfit = 0;
+
+        const rowsHtml = deptOrder.map(id => {
+          const meta = DEPARTMENTS.find(d => d.id === id);
+          const dept = state.departments[id];
+          const stockVal = calcStockValue(id);
+          totalCapital += Number(dept.capital) || 0;
+          totalStock += stockVal;
+          totalDrawer += Number(dept.drawer) || 0;
+          totalProfit += Number(dept.profit) || 0;
+
+          return `
+            <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <td class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface">
+                <button type="button" data-nav-id="${id}" class="inline-flex items-center gap-gutter-xs hover:text-royal-blue">
+                  <span class="material-symbols-outlined text-[18px] text-royal-blue">${meta.icon}</span>
+                  <span data-design-text-token="label-md">${esc(meta.name)}</span>
+                </button>
+              </td>
+              <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums">${fmt(dept.capital)}</td>
+              <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums">${fmt(stockVal)}</td>
+              <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums font-semibold">${fmt(dept.drawer)}</td>
+              <td class="px-gutter-md py-gutter-sm font-body text-body-md text-success tabular-nums">${fmt(dept.profit)}</td>
+              <td class="px-gutter-md py-gutter-sm">
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" data-action="edit-capital" data-entity-type="dept" data-entity-id="${id}" class="px-2 py-1 rounded bg-royal-blue-tint text-royal-blue font-label text-label-sm hover:bg-light-secondary-container">تعديل رأس المال</button>
+                  <button type="button" data-action="drawer-move" data-entity-type="dept" data-entity-id="${id}" class="px-2 py-1 rounded bg-light-surface-container-low text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">حركة الدرج</button>
+                  <button type="button" data-action="reset-drawer" data-entity-type="dept" data-entity-id="${id}" class="px-2 py-1 rounded bg-light-error-container text-light-on-error-container font-label text-label-sm hover:opacity-80">تصفير الدرج</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        let vfTotalWallet = 0;
+        let vfTotalDrawer = 0;
+        let vfTotalProfit = 0;
+        state.vodafoneLines.forEach(l => {
+          vfTotalWallet += Number(l.capital) || 0;
+          vfTotalDrawer += Number(l.drawer) || 0;
+          vfTotalProfit += Number(l.profit) || 0;
+        });
+
+        const grandCapital = totalCapital + vfTotalWallet;
+        const grandDrawer = totalDrawer + vfTotalDrawer;
+        const grandProfit = totalProfit + vfTotalProfit;
+
+        return `
+          <!-- Grand Totals Strip -->
+          <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">إجمالي رأس المال (Omar Store)</span>
+                <span class="material-symbols-outlined text-royal-blue">account_balance_wallet</span>
+              </div>
+              <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">${fmt(grandCapital)}</p>
+              <span class="font-label text-label-sm text-light-on-surface-variant">الأقسام + 18 خط فودافون كاش</span>
+            </article>
+
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">إجمالي قيمة المخزون الحالي</span>
+                <span class="material-symbols-outlined text-light-secondary">inventory</span>
+              </div>
+              <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">${fmt(totalStock)}</p>
+              <span class="font-label text-label-sm text-light-on-surface-variant">مقوّم بسعر الشراء</span>
+            </article>
+
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">إجمالي النقدية في الأدراج</span>
+                <span class="material-symbols-outlined text-success">point_of_sale</span>
+              </div>
+              <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">${fmt(grandDrawer)}</p>
+              <span class="font-label text-label-sm text-light-on-surface-variant">مجموع الأدراج المستقلة</span>
+            </article>
+
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">إجمالي صافي الأرباح</span>
+                <span class="material-symbols-outlined text-success">trending_up</span>
+              </div>
+              <p class="font-headline text-headline-lg text-success tabular-nums" data-design-text-token="headline-lg">${fmt(grandProfit)}</p>
+              <span class="font-label text-label-sm text-light-on-surface-variant">صافي ربح المبيعات والتحويلات</span>
+            </article>
+          </section>
+
+          <!-- Consolidated Comparison Table -->
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+            <div class="px-gutter-md py-gutter-md border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">جدول مقارنة الأقسام والأرصدة المستقلة</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">كل قسم يعمل برأس مال ودرج نقدية منفصل تماماً عن باقي الأقسام</p>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">القسم</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">رأس المال المخصص</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">قيمة المخزون الحالي</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">درج النقدية المستقل</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">صافي الربح</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">مراجعة / إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  ${rowsHtml}
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface">
+                      <button type="button" id="overview-open-vf-btn" class="inline-flex items-center gap-gutter-xs hover:text-royal-blue">
+                        <span class="material-symbols-outlined text-[18px] text-royal-blue">sim_card</span>
+                        <span>فودافون كاش (إجمالي 18 خط)</span>
+                      </button>
+                    </td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums">${fmt(vfTotalWallet)}</td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface-variant tabular-nums">0.00 ج.م</td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums font-semibold">${fmt(vfTotalDrawer)}</td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-md text-success tabular-nums">${fmt(vfTotalProfit)}</td>
+                    <td class="px-gutter-md py-gutter-sm">
+                      <button type="button" id="overview-open-vf-link" class="px-2 py-1 rounded bg-royal-blue-tint text-royal-blue font-label text-label-sm hover:bg-light-secondary-container">عرض الخطوط (1 - 18)</button>
+                    </td>
+                  </tr>
+                </tbody>
+                <tfoot class="bg-navy-deep text-light-inverse-on-surface">
+                  <tr>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-lg">الإجمالي العام (Omar Store)</td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-lg tabular-nums">${fmt(grandCapital)}</td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-lg tabular-nums">${fmt(totalStock)}</td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-lg tabular-nums">${fmt(grandDrawer)}</td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-lg tabular-nums">${fmt(grandProfit)}</td>
+                    <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-inverse-primary">محدّث لحظياً</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderInventoryPage(meta) {
+        const dept = state.departments[meta.id];
+        const stockVal = calcStockValue(meta.id);
+        const isTabbed = meta.type === 'tabbed_inventory';
+        const isMobiles = meta.type === 'mobiles_inv';
+
+        let items = dept.items || [];
+        if (isTabbed && state.activeSubTab) {
+          items = items.filter(i => i.category === state.activeSubTab);
+        }
+
+        const stripHtml = renderFinancialStrip({
+          entityType: 'dept',
+          entityId: meta.id,
+          capitalLabel: `رأس مال ${meta.shortName || meta.name}`,
+          capital: dept.capital,
+          secondaryLabel: 'قيمة المخزون الحالي',
+          secondaryValue: stockVal,
+          secondaryHint: `${dept.items.length} صنف مسجل`,
+          drawerLabel: `درج نقدية ${meta.shortName || meta.name}`,
+          drawer: dept.drawer,
+          profit: dept.profit
+        });
+
+        const tabsHtml = isTabbed ? `
+          <div class="flex flex-wrap items-center gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+            ${meta.tabs.map(tab => {
+              const active = state.activeSubTab === tab;
+              return `
+                <button
+                  type="button"
+                  data-subtab="${esc(tab)}"
+                  class="px-gutter-md py-gutter-xs rounded-full font-label text-label-md transition-colors duration-state-change ${active ? 'bg-royal-blue text-light-on-primary' : 'bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low'}"
+                >${esc(tab)}</button>
+              `;
+            }).join('')}
+          </div>
+        ` : '';
+
+        const tableRows = items.length === 0 ? `
+          <tr>
+            <td colspan="${isMobiles ? 7 : 6}" class="px-gutter-md py-12 text-center">
+              <div class="flex flex-col items-center gap-gutter-sm text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[40px] text-light-outline">inventory_2</span>
+                <p class="font-title text-title-md text-light-on-surface">لا توجد أصناف مسجلة حتى الآن</p>
+                <p class="font-body text-body-md">اضغط على "+ إضافة جديد" أو امسح الباركود لإضافة أول صنف.</p>
+              </div>
+            </td>
+          </tr>
+        ` : items.map(item => `
+          <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface-variant">${esc(item.barcode || '---')}</td>
+            <td class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface">${esc(item.name)}</td>
+            ${isMobiles ? `<td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface-variant">${esc(item.specs || '---')}</td>` : ''}
+            <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums">${fmt(item.purchasePrice)}</td>
+            <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums font-semibold">${fmt(item.sellPrice)}</td>
+            <td class="px-gutter-md py-gutter-sm font-body text-body-md tabular-nums">
+              <span class="px-2 py-0.5 rounded-full font-label text-label-sm ${Number(item.qty) > 0 ? 'bg-success-container text-on-success-container' : 'bg-light-error-container text-light-on-error-container'}">${Number(item.qty) || 0}</span>
+            </td>
+            <td class="px-gutter-md py-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" data-action="quick-sell-item" data-dept="${meta.id}" data-item-id="${item.id}" ${Number(item.qty) <= 0 ? 'disabled' : ''} class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-royal-blue text-light-on-primary font-label text-label-sm hover:bg-light-primary disabled:opacity-40">
+                  <span class="material-symbols-outlined text-[15px]">sell</span>
+                  <span>بيع</span>
+                </button>
+                <button type="button" data-action="edit-item" data-dept="${meta.id}" data-item-id="${item.id}" class="inline-flex items-center gap-1 px-2 py-1 rounded bg-light-surface-container-low text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">تعديل</button>
+                <button type="button" data-action="delete-item" data-dept="${meta.id}" data-item-id="${item.id}" class="inline-flex items-center gap-1 px-2 py-1 rounded bg-light-error-container text-light-on-error-container font-label text-label-sm hover:opacity-80">حذف</button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+
+        return `
+          ${stripHtml}
+          ${tabsHtml}
+
+          <!-- Toolbar: Universal Controls + Quick Barcode Sell -->
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" data-action="add-item" data-dept="${meta.id}" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-royal-blue text-light-on-primary hover:bg-light-primary font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]">add</span>
+                <span>+ إضافة جديد</span>
+              </button>
+              <button type="button" data-action="edit-capital" data-entity-type="dept" data-entity-id="${meta.id}" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]">edit</span>
+                <span>تعديل رأس المال</span>
+              </button>
+              <button type="button" data-action="drawer-move" data-entity-type="dept" data-entity-id="${meta.id}" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]">swap_vert</span>
+                <span>حركة الدرج - سحب/إيداع</span>
+              </button>
+            </div>
+
+            <form id="dept-barcode-sell-form" data-dept="${meta.id}" class="flex items-center gap-gutter-xs w-full sm:w-auto">
+              <input type="text" id="dept-barcode-sell-input" placeholder="بيع سريع بالباركود..." class="rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-1.5 font-mono text-mono-md text-light-on-surface placeholder:text-light-outline focus:border-royal-blue focus:ring-1 focus:ring-royal-blue">
+              <button type="submit" class="px-gutter-md py-1.5 rounded bg-navy-deep text-light-inverse-on-surface font-label text-label-md hover:bg-navy-surface">بيع بالباركود</button>
+            </form>
+          </section>
+
+          <!-- Inventory Table -->
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">${isMobiles ? 'IMEI / الباركود' : 'الباركود'}</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">${isMobiles ? 'الماركة والموديل' : 'اسم الصنف'}</th>
+                    ${isMobiles ? '<th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">المواصفات</th>' : ''}
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">سعر الشراء</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">سعر البيع</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">الكمية</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  ${tableRows}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderMobileSalesPage(meta) {
+        const dept = state.departments.mobiles_sales;
+        const totalSalesAmount = (dept.items || []).reduce((s, r) => s + (Number(r.salePrice) || 0), 0);
+
+        const stripHtml = renderFinancialStrip({
+          entityType: 'dept',
+          entityId: 'mobiles_sales',
+          capitalLabel: 'رأس مال مبيعات التليفونات',
+          capital: dept.capital,
+          secondaryLabel: 'إجمالي المبيعات المسجلة',
+          secondaryValue: totalSalesAmount,
+          secondaryHint: `${dept.items.length} عملية بيع`,
+          drawerLabel: 'درج مبيعات التليفونات',
+          drawer: dept.drawer,
+          profit: dept.profit
+        });
+
+        const rows = dept.items.length === 0 ? `
+          <tr>
+            <td colspan="7" class="px-gutter-md py-12 text-center">
+              <div class="flex flex-col items-center gap-gutter-sm text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[40px] text-light-outline">point_of_sale</span>
+                <p class="font-title text-title-md text-light-on-surface">لا توجد مبيعات هواتف مسجلة</p>
+                <p class="font-body text-body-md">امسح باركود الهاتف أو اضغط "+ إضافة جديد" لتسجيل عملية بيع.</p>
+              </div>
+            </td>
+          </tr>
+        ` : dept.items.map(sale => `
+          <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">${esc(sale.customer || 'عميل نقدي')}</td>
+            <td class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface">${esc(sale.deviceModel)}</td>
+            <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface-variant">${esc(sale.barcode || '---')}</td>
+            <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums font-semibold">${fmt(sale.salePrice)}</td>
+            <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-royal-blue">${esc(sale.paymentMethod || 'نقدي')}</td>
+            <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface-variant">${esc(sale.date)}</td>
+            <td class="px-gutter-md py-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" data-action="edit-mobile-sale" data-item-id="${sale.id}" class="px-2 py-1 rounded bg-light-surface-container-low text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">تعديل</button>
+                <button type="button" data-action="delete-item" data-dept="mobiles_sales" data-item-id="${sale.id}" class="px-2 py-1 rounded bg-light-error-container text-light-on-error-container font-label text-label-sm hover:opacity-80">حذف</button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+
+        return `
+          ${stripHtml}
+
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" data-action="add-mobile-sale" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-royal-blue text-light-on-primary hover:bg-light-primary font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]">add</span>
+                <span>+ إضافة جديد</span>
+              </button>
+              <button type="button" data-action="edit-capital" data-entity-type="dept" data-entity-id="mobiles_sales" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]">edit</span>
+                <span>تعديل رأس المال</span>
+              </button>
+              <button type="button" data-action="drawer-move" data-entity-type="dept" data-entity-id="mobiles_sales" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]">swap_vert</span>
+                <span>حركة الدرج - سحب/إيداع</span>
+              </button>
+            </div>
+
+            <form id="mobile-sale-barcode-form" class="flex items-center gap-gutter-xs w-full sm:w-auto">
+              <input type="text" id="mobile-sale-barcode-input" placeholder="امسح IMEI / باركود الهاتف..." class="rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-1.5 font-mono text-mono-md text-light-on-surface placeholder:text-light-outline focus:border-royal-blue focus:ring-1 focus:ring-royal-blue">
+              <button type="submit" class="px-gutter-md py-1.5 rounded bg-navy-deep text-light-inverse-on-surface font-label text-label-md hover:bg-navy-surface">بيع بالباركود</button>
+            </form>
+          </section>
+
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">اسم / هاتف العميل</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">الموديل</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">IMEI / الباركود</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">سعر البيع</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">طريقة الدفع</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">التاريخ</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  ${rows}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderVodafoneLinePage(meta) {
+        const line = meta.line;
+        const totalTxVolume = (line.transactions || []).reduce((s, t) => s + (Number(t.amount) || 0), 0);
+
+        const stripHtml = renderFinancialStrip({
+          entityType: 'vf',
+          entityId: line.id,
+          capitalLabel: `رصيد المحفظة / رأس مال ${line.name}`,
+          capital: line.capital,
+          secondaryLabel: 'إجمالي حجم العمليات',
+          secondaryValue: totalTxVolume,
+          secondaryHint: `${line.transactions.length} عملية مسجلة`,
+          drawerLabel: `درج نقدية ${line.name}`,
+          drawer: line.drawer,
+          profit: line.profit
+        });
+
+        const rows = line.transactions.length === 0 ? `
+          <tr>
+            <td colspan="7" class="px-gutter-md py-12 text-center">
+              <div class="flex flex-col items-center gap-gutter-sm text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[40px] text-light-outline">sim_card</span>
+                <p class="font-title text-title-md text-light-on-surface">لا توجد عمليات مسجلة على ${esc(line.name)}</p>
+                <p class="font-body text-body-md">ابدأ بتسجيل عملية "تحويل / إرسال" أو "استلام / سحب" أو اضغط "+ إضافة جديد".</p>
+              </div>
+            </td>
+          </tr>
+        ` : line.transactions.map(tx => {
+          const isOut = tx.txType === 'transfer';
+          return `
+            <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <td class="px-gutter-md py-gutter-sm">
+                <span class="px-2 py-0.5 rounded-full font-label text-label-sm ${isOut ? 'bg-royal-blue-tint text-royal-blue' : 'bg-success-container text-on-success-container'}">
+                  ${isOut ? 'تحويل / إرسال' : 'استلام / سحب'}
+                </span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface">${esc(tx.targetPhone || '---')}</td>
+              <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums font-semibold">${fmt(tx.amount)}</td>
+              <td class="px-gutter-md py-gutter-sm font-body text-body-md text-success tabular-nums">${fmt(tx.fee)}</td>
+              <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface-variant">${esc(tx.notes || '---')}</td>
+              <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface-variant">${esc(tx.date)}</td>
+              <td class="px-gutter-md py-gutter-sm">
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" data-action="edit-vf-tx" data-line-id="${line.id}" data-tx-id="${tx.id}" class="px-2 py-1 rounded bg-light-surface-container-low text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">تعديل</button>
+                  <button type="button" data-action="delete-vf-tx" data-line-id="${line.id}" data-tx-id="${tx.id}" class="px-2 py-1 rounded bg-light-error-container text-light-on-error-container font-label text-label-sm hover:opacity-80">حذف</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        return `
+          ${stripHtml}
+
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" data-action="add-vf-tx" data-line-id="${line.id}" data-tx-type="transfer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-royal-blue text-light-on-primary hover:bg-light-primary font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]">send</span>
+                <span>تحويل / إرسال</span>
+              </button>
+              <button type="button" data-action="add-vf-tx" data-line-id="${line.id}" data-tx-type="receive" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-success text-on-success hover:opacity-90 font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]">call_received</span>
+                <span>استلام / سحب</span>
+              </button>
+              <button type="button" data-action="add-vf-tx" data-line-id="${line.id}" data-tx-type="transfer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]">add</span>
+                <span>+ إضافة جديد</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" data-action="edit-vf-phone" data-line-id="${line.id}" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-2 rounded bg-light-surface-container-low text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-[16px]">call</span>
+                <span>${line.phoneNumber ? 'تعديل الرقم: ' + esc(line.phoneNumber) : 'تعيين رقم الخط'}</span>
+              </button>
+              <button type="button" data-action="edit-capital" data-entity-type="vf" data-entity-id="${line.id}" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-2 rounded bg-light-surface-container-low text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">تعديل رأس المال</button>
+              <button type="button" data-action="drawer-move" data-entity-type="vf" data-entity-id="${line.id}" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-2 rounded bg-light-surface-container-low text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">حركة الدرج - سحب/إيداع</button>
+            </div>
+          </section>
+
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">نوع العملية</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">رقم العميل</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">المبلغ</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">العمولة / الربح</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">ملاحظات</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">التاريخ</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  ${rows}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        `;
+      }
+
+      // Modal Helpers
+      function openModal(title, bodyHtml, onMount) {
+        const backdrop = document.getElementById('modal-backdrop');
+        const panel = document.getElementById('modal-panel');
+        panel.innerHTML = `
+          <header class="px-gutter-lg py-gutter-md bg-navy-deep text-light-inverse-on-surface flex items-center justify-between">
+            <h3 class="font-headline text-title-lg" data-design-text-token="title-lg">${esc(title)}</h3>
+            <button type="button" id="modal-close-btn" class="w-8 h-8 rounded flex items-center justify-center hover:bg-navy-surface" aria-label="إغلاق">
+              <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
+          </header>
+          <div class="p-gutter-lg">${bodyHtml}</div>
+        `;
+        backdrop.classList.remove('hidden');
+        document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+        if (onMount) onMount(panel);
+      }
+
+      function closeModal() {
+        document.getElementById('modal-backdrop').classList.add('hidden');
+      }
+
+      function getEntity(entityType, entityId) {
+        if (entityType === 'vf') {
+          return state.vodafoneLines.find(l => l.id === entityId);
+        }
+        return state.departments[entityId];
+      }
+
+      function openEditCapitalModal(entityType, entityId) {
+        const entity = getEntity(entityType, entityId);
+        openModal('تعديل رأس المال', `
+          <form id="capital-form" class="flex flex-col gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface">رأس المال الحالي / المخصص (ج.م)</span>
+              <input id="capital-input" type="number" step="0.01" min="0" value="${Number(entity.capital) || 0}" required class="rounded border border-light-outline-variant px-gutter-md py-2 font-body text-body-md tabular-nums focus:border-royal-blue focus:ring-1 focus:ring-royal-blue">
+            </label>
+            <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+              <button type="button" id="cancel-modal" class="px-gutter-md py-2 rounded border border-light-outline-variant font-label text-label-md">إلغاء</button>
+              <button type="submit" class="px-gutter-md py-2 rounded bg-royal-blue text-light-on-primary font-label text-label-md">حفظ رأس المال</button>
+            </div>
+          </form>
+        `, (panel) => {
+          panel.querySelector('#cancel-modal').addEventListener('click', closeModal);
+          panel.querySelector('#capital-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            entity.capital = parseFloat(panel.querySelector('#capital-input').value) || 0;
+            saveState();
+            closeModal();
+            showToast('تم تحديث رأس المال بنجاح', 'success');
+            render();
+          });
+        });
+      }
+
+      function openDrawerMoveModal(entityType, entityId) {
+        const entity = getEntity(entityType, entityId);
+        openModal('حركة الدرج - سحب / إيداع', `
+          <form id="drawer-form" class="flex flex-col gap-gutter-md">
+            <div class="p-gutter-sm rounded bg-light-surface-container-low flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant">الرصيد الحالي في الدرج:</span>
+              <span class="font-headline text-title-md text-light-on-surface tabular-nums">${fmt(entity.drawer)}</span>
+            </div>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface">نوع الحركة</span>
+              <select id="drawer-type" class="rounded border border-light-outline-variant px-gutter-md py-2 font-body text-body-md">
+                <option value="deposit">إيداع في الدرج (+)</option>
+                <option value="withdraw">مصروفات / مسحوبات من الدرج (-)</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface">المبلغ (ج.م)</span>
+              <input id="drawer-amount" type="number" step="0.01" min="0.01" required placeholder="0.00" class="rounded border border-light-outline-variant px-gutter-md py-2 font-body text-body-md tabular-nums">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface">البيان / السبب</span>
+              <input id="drawer-note" type="text" placeholder="مثال: مصروفات محل، توريد نقدية..." class="rounded border border-light-outline-variant px-gutter-md py-2 font-body text-body-md">
+            </label>
+            <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+              <button type="button" id="cancel-modal" class="px-gutter-md py-2 rounded border border-light-outline-variant font-label text-label-md">إلغاء</button>
+              <button type="submit" class="px-gutter-md py-2 rounded bg-royal-blue text-light-on-primary font-label text-label-md">تنفيذ الحركة</button>
+            </div>
+          </form>
+        `, (panel) => {
+          panel.querySelector('#cancel-modal').addEventListener('click', closeModal);
+          panel.querySelector('#drawer-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const moveType = panel.querySelector('#drawer-type').value;
+            const amount = parseFloat(panel.querySelector('#drawer-amount').value) || 0;
+            const note = panel.querySelector('#drawer-note').value.trim();
+            if (moveType === 'withdraw') {
+              entity.drawer = (Number(entity.drawer) || 0) - amount;
+            } else {
+              entity.drawer = (Number(entity.drawer) || 0) + amount;
+            }
+            entity.drawerLogs = entity.drawerLogs || [];
+            entity.drawerLogs.unshift({ id: uid(), type: moveType, amount, note, date: new Date().toLocaleString('en-GB') });
+            saveState();
+            closeModal();
+            showToast('تم تسجيل حركة الدرج بنجاح', 'success');
+            render();
+          });
+        });
+      }
+
+      function openConfirmModal(title, message, onConfirm) {
+        openModal(title, `
+          <div class="flex flex-col gap-gutter-md">
+            <p class="font-body text-body-lg text-light-on-surface">${esc(message)}</p>
+            <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+              <button type="button" id="cancel-modal" class="px-gutter-md py-2 rounded border border-light-outline-variant font-label text-label-md">إلغاء</button>
+              <button type="button" id="confirm-modal-btn" class="px-gutter-md py-2 rounded bg-light-error text-light-on-error font-label text-label-md">تأكيد الحذف / التنفيذ</button>
+            </div>
+          </div>
+        `, (panel) => {
+          panel.querySelector('#cancel-modal').addEventListener('click', closeModal);
+          panel.querySelector('#confirm-modal-btn').addEventListener('click', () => {
+            onConfirm();
+            closeModal();
+          });
+        });
+      }
+
+      function openItemModal(deptId, existingItem = null, prefillBarcode = '') {
+        const meta = DEPARTMENTS.find(d => d.id === deptId);
+        const isMobiles = meta.type === 'mobiles_inv';
+        const isTabbed = meta.type === 'tabbed_inventory';
+
+        openModal(existingItem ? 'تعديل الصنف' : 'إضافة صنف جديد', `
+          <form id="item-form" class="flex flex-col gap-gutter-md">
+            ${isTabbed ? `
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface">التصنيف</span>
+                <select id="item-category" class="rounded border border-light-outline-variant px-gutter-md py-2 font-body text-body-md">
+                  ${meta.tabs.map(t => `<option value="${esc(t)}" ${(existingItem ? existingItem.category === t : state.activeSubTab === t) ? 'selected' : ''}>${esc(t)}</option>`).join('')}
+                </select>
+              </label>
+            ` : ''}
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface">${isMobiles ? 'IMEI / الباركود' : 'الباركود'}</span>
+              <input id="item-barcode" type="text" value="${esc(existingItem ? existingItem.barcode : prefillBarcode)}" placeholder="امسح أو اكتب الباركود..." class="rounded border border-light-outline-variant px-gutter-md py-2 font-mono text-mono-md">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface">${isMobiles ? 'الماركة والموديل' : 'اسم الصنف'}</span>
+              <input id="item-name" type="text" required value="${esc(existingItem ? existingItem.name : '')}" placeholder="${isMobiles ? 'مثال: Samsung A55 5G' : 'أدخل اسم الصنف'}" class="rounded border border-light-outline-variant px-gutter-md py-2 font-body text-body-md">
+            </label>
+            ${isMobiles ? `
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface">المواصفات (الذاكرة / اللون)</span>
+                <input id="item-specs" type="text" value="${esc(existingItem ? existingItem.specs : '')}" placeholder="مثال: 256GB - أسود" class="rounded border border-light-outline-variant px-gutter-md py-2 font-body text-body-md">
+              </label>
+            ` : ''}
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface">سعر الشراء</span>
+                <input id="item-buy" type="number" step="0.01" min="0" required value="${existingItem ? existingItem.purchasePrice : ''}" placeholder="0.00" class="rounded border border-light-outline-variant px-gutter-sm py-2 font-body text-body-md tabular-nums">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface">سعر البيع</span>
+                <input id="item-sell" type="number" step="0.01" min="0" required value="${existingItem ? existingItem.sellPrice : ''}" placeholder="0.00" class="rounded border border-light-outline-variant px-gutter-sm py-2 font-body text-body-md tabular-nums">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface">الكمية</span>
+                <input id="item-qty" type="number" min="0" required value="${existingItem ? existingItem.qty : '1'}" class="rounded border border-light-outline-variant px-gutter-sm py-2 font-body text-body-md tabular-nums">
+              </label>
+            </div>
+            <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+              <button type="button" id="cancel-modal" class="px-gutter-md py-2 rounded border border-light-outline-variant font-label text-label-md">إلغاء</button>
+              <button type="submit" class="px-gutter-md py-2 rounded bg-royal-blue text-light-on-primary font-label text-label-md">${existingItem ? 'حفظ التعديلات' : 'إضافة للمخزون'}</button>
+            </div>
+          </form>
+        `, (panel) => {
+          panel.querySelector('#cancel-modal').addEventListener('click', closeModal);
+          panel.querySelector('#item-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const dept = state.departments[deptId];
+            const payload = {
+              id: existingItem ? existingItem.id : uid(),
+              category: isTabbed ? panel.querySelector('#item-category').value : '',
+              barcode: panel.querySelector('#item-barcode').value.trim(),
+              name: panel.querySelector('#item-name').value.trim(),
+              specs: isMobiles ? panel.querySelector('#item-specs').value.trim() : '',
+              purchasePrice: parseFloat(panel.querySelector('#item-buy').value) || 0,
+              sellPrice: parseFloat(panel.querySelector('#item-sell').value) || 0,
+              qty: parseInt(panel.querySelector('#item-qty').value, 10) || 0
+            };
+            if (existingItem) {
+              const idx = dept.items.findIndex(i => i.id === existingItem.id);
+              if (idx !== -1) dept.items[idx] = payload;
+            } else {
+              dept.items.unshift(payload);
+            }
+            saveState();
+            closeModal();
+            showToast(existingItem ? 'تم تعديل الصنف' : 'تمت إضافة الصنف بنجاح', 'success');
+            render();
+          });
+        });
+      }
+
+      function openMobileSaleModal(existingSale = null, prefill = {}) {
+        openModal(existingSale ? 'تعديل عملية بيع هاتف' : 'تسجيل بيع هاتف جديد', `
+          <form id="mobile-sale-form" class="flex flex-col gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface">اسم / هاتف العميل</span>
+              <input id="ms-customer" type="text" value="${esc(existingSale ? existingSale.customer : '')}" placeholder="اسم العميل أو رقم هاتفه" class="rounded border border-light-outline-variant px-gutter-md py-2 font-body text-body-md">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface">IMEI / الباركود</span>
+              <input id="ms-barcode" type="text" value="${esc(existingSale ? existingSale.barcode : (prefill.barcode || ''))}" placeholder="امسح IMEI أو الباركود" class="rounded border border-light-outline-variant px-gutter-md py-2 font-mono text-mono-md">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface">موديل الهاتف</span>
+              <input id="ms-model" type="text" required value="${esc(existingSale ? existingSale.deviceModel : (prefill.deviceModel || ''))}" placeholder="مثال: iPhone 15 Pro" class="rounded border border-light-outline-variant px-gutter-md py-2 font-body text-body-md">
+            </label>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface">سعر البيع (ج.م)</span>
+                <input id="ms-price" type="number" step="0.01" min="0" required value="${existingSale ? existingSale.salePrice : (prefill.salePrice || '')}" class="rounded border border-light-outline-variant px-gutter-md py-2 font-body text-body-md tabular-nums">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface">طريقة الدفع</span>
+                <select id="ms-pay" class="rounded border border-light-outline-variant px-gutter-md py-2 font-body text-body-md">
+                  <option value="نقدي" ${existingSale && existingSale.paymentMethod === 'نقدي' ? 'selected' : ''}>نقدي (في الدرج)</option>
+                  <option value="تحويل بنكي / إنستاباي" ${existingSale && existingSale.paymentMethod === 'تحويل بنكي / إنستاباي' ? 'selected' : ''}>تحويل بنكي / إنستاباي</option>
+                  <option value="فودافون كاش" ${existingSale && existingSale.paymentMethod === 'فودافون كاش' ? 'selected' : ''}>فودافون كاش</option>
+                </select>
+              </label>
+            </div>
+            <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+              <button type="button" id="cancel-modal" class="px-gutter-md py-2 rounded border border-light-outline-variant font-label text-label-md">إلغاء</button>
+              <button type="submit" class="px-gutter-md py-2 rounded bg-royal-blue text-light-on-primary font-label text-label-md">تأكيد وحفظ البيع</button>
+            </div>
+          </form>
+        `, (panel) => {
+          panel.querySelector('#cancel-modal').addEventListener('click', closeModal);
+          panel.querySelector('#mobile-sale-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const dept = state.departments.mobiles_sales;
+            const salePrice = parseFloat(panel.querySelector('#ms-price').value) || 0;
+            const payload = {
+              id: existingSale ? existingSale.id : uid(),
+              customer: panel.querySelector('#ms-customer').value.trim() || 'عميل نقدي',
+              barcode: panel.querySelector('#ms-barcode').value.trim(),
+              deviceModel: panel.querySelector('#ms-model').value.trim(),
+              salePrice: salePrice,
+              paymentMethod: panel.querySelector('#ms-pay').value,
+              date: existingSale ? existingSale.date : new Date().toLocaleDateString('en-GB')
+            };
+            if (existingSale) {
+              const idx = dept.items.findIndex(s => s.id === existingSale.id);
+              const diff = salePrice - (Number(existingSale.salePrice) || 0);
+              dept.drawer = (Number(dept.drawer) || 0) + diff;
+              if (idx !== -1) dept.items[idx] = payload;
+            } else {
+              dept.items.unshift(payload);
+              dept.drawer = (Number(dept.drawer) || 0) + salePrice;
+            }
+            saveState();
+            closeModal();
+            showToast('تم تسجيل عملية البيع وإضافة المبلغ لدرج مبيعات التليفونات', 'success');
+            render();
+          });
+        });
+      }
+
+      function openVfTxModal(lineId, defaultType = 'transfer', existingTx = null) {
+        const line = state.vodafoneLines.find(l => l.id === lineId);
+        const typeVal = existingTx ? existingTx.txType : defaultType;
+        openModal(existingTx ? `تعديل عملية — ${line.name}` : `عملية جديدة — ${line.name}`, `
+          <form id="vf-tx-form" class="flex flex-col gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface">نوع العملية</span>
+              <select id="vf-tx-type" class="rounded border border-light-outline-variant px-gutter-md py-2 font-body text-body-md">
+                <option value="transfer" ${typeVal === 'transfer' ? 'selected' : ''}>تحويل / إرسال (خصم من المحفظة + إضافة للدرج)</option>
+                <option value="receive" ${typeVal === 'receive' ? 'selected' : ''}>استلام / سحب (إضافة للمحفظة + خصم من الدرج)</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface">رقم العميل</span>
+              <input id="vf-tx-phone" type="tel" value="${esc(existingTx ? existingTx.targetPhone : '')}" placeholder="010xxxxxxxx" class="rounded border border-light-outline-variant px-gutter-md py-2 font-mono text-mono-md">
+            </label>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface">المبلغ (ج.م)</span>
+                <input id="vf-tx-amount" type="number" step="0.01" min="0.01" required value="${existingTx ? existingTx.amount : ''}" class="rounded border border-light-outline-variant px-gutter-md py-2 font-body text-body-md tabular-nums">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface">العمولة / الربح (ج.م)</span>
+                <input id="vf-tx-fee" type="number" step="0.01" min="0" value="${existingTx ? existingTx.fee : '0'}" class="rounded border border-light-outline-variant px-gutter-md py-2 font-body text-body-md tabular-nums">
+              </label>
+            </div>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface">ملاحظات</span>
+              <input id="vf-tx-notes" type="text" value="${esc(existingTx ? existingTx.notes : '')}" placeholder="اختياري" class="rounded border border-light-outline-variant px-gutter-md py-2 font-body text-body-md">
+            </label>
+            <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+              <button type="button" id="cancel-modal" class="px-gutter-md py-2 rounded border border-light-outline-variant font-label text-label-md">إلغاء</button>
+              <button type="submit" class="px-gutter-md py-2 rounded bg-royal-blue text-light-on-primary font-label text-label-md">حفظ العملية</button>
+            </div>
+          </form>
+        `, (panel) => {
+          panel.querySelector('#cancel-modal').addEventListener('click', closeModal);
+          panel.querySelector('#vf-tx-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const txType = panel.querySelector('#vf-tx-type').value;
+            const amount = parseFloat(panel.querySelector('#vf-tx-amount').value) || 0;
+            const fee = parseFloat(panel.querySelector('#vf-tx-fee').value) || 0;
+            const payload = {
+              id: existingTx ? existingTx.id : uid(),
+              txType,
+              targetPhone: panel.querySelector('#vf-tx-phone').value.trim(),
+              amount,
+              fee,
+              notes: panel.querySelector('#vf-tx-notes').value.trim(),
+              date: existingTx ? existingTx.date : new Date().toLocaleString('en-GB')
+            };
+
+            if (!existingTx) {
+              if (txType === 'transfer') {
+                line.capital = (Number(line.capital) || 0) - amount;
+                line.drawer = (Number(line.drawer) || 0) + amount + fee;
+              } else {
+                line.capital = (Number(line.capital) || 0) + amount;
+                line.drawer = (Number(line.drawer) || 0) - amount + fee;
+              }
+              line.profit = (Number(line.profit) || 0) + fee;
+              line.transactions.unshift(payload);
+            } else {
+              const idx = line.transactions.findIndex(t => t.id === existingTx.id);
+              if (idx !== -1) line.transactions[idx] = payload;
+            }
+            saveState();
+            closeModal();
+            showToast(`تم تسجيل العملية في ${line.name}`, 'success');
+            render();
+          });
+        });
+      }
+
+      function executeQuickSell(deptId, itemId) {
+        const dept = state.departments[deptId];
+        const item = dept.items.find(i => i.id === itemId);
+        if (!item || Number(item.qty) <= 0) {
+          showToast('الكمية غير متوفرة في المخزون', 'error');
+          return;
+        }
+        item.qty = Number(item.qty) - 1;
+        const sell = Number(item.sellPrice) || 0;
+        const buy = Number(item.purchasePrice) || 0;
+        dept.drawer = (Number(dept.drawer) || 0) + sell;
+        dept.profit = (Number(dept.profit) || 0) + (sell - buy);
+        saveState();
+        showToast(`تم بيع "${item.name}" وإضافة ${fmt(sell)} إلى درج القسم`, 'success');
+        render();
+      }
+
+      function handleBarcodeScan(code, targetDeptId = null) {
+        const trimmed = (code || '').trim();
+        if (!trimmed) return;
+
+        // Search in target department first, or across all inventory departments
+        const searchDepts = targetDeptId
+          ? [targetDeptId]
+          : ['accessories', 'mobiles_inventory', 'chargers_cables', 'headphones', 'speakers'];
+
+        for (const dId of searchDepts) {
+          const dept = state.departments[dId];
+          if (!dept || !dept.items) continue;
+          const found = dept.items.find(i => i.barcode && i.barcode.toLowerCase() === trimmed.toLowerCase());
+          if (found) {
+            if (state.activePage === 'mobiles_sales' && dId === 'mobiles_inventory') {
+              if (Number(found.qty) > 0) {
+                found.qty = Number(found.qty) - 1;
+                openMobileSaleModal(null, { barcode: found.barcode, deviceModel: found.name, salePrice: found.sellPrice });
+                saveState();
+                return;
+              }
+            }
+            executeQuickSell(dId, found.id);
+            return;
+          }
+        }
+
+        // Not found: offer to add in current department if applicable
+        const currentMeta = getCurrentDeptMeta();
+        if (['inventory', 'mobiles_inv', 'tabbed_inventory'].includes(currentMeta.type)) {
+          openItemModal(currentMeta.id, null, trimmed);
+        } else {
+          showToast(`لم يتم العثور على باركود: ${trimmed}`, 'error');
+        }
+      }
+
+      function attachEvents() {
+        const main = document.getElementById('main-content');
+
+        main.querySelectorAll('[data-nav-id]').forEach(btn => {
+          btn.addEventListener('click', () => navigateTo(btn.getAttribute('data-nav-id')));
+        });
+
+        const openVfBtn = main.querySelector('#overview-open-vf-btn');
+        const openVfLink = main.querySelector('#overview-open-vf-link');
+        [openVfBtn, openVfLink].forEach(el => {
+          if (el) {
+            el.addEventListener('click', () => {
+              state.vfMenuExpanded = true;
+              navigateTo('vf_1');
+            });
+          }
+        });
+
+        main.querySelectorAll('[data-subtab]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeSubTab = btn.getAttribute('data-subtab');
+            saveState();
+            render();
+          });
+        });
+
+        main.querySelectorAll('[data-action="edit-capital"]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            openEditCapitalModal(btn.getAttribute('data-entity-type'), btn.getAttribute('data-entity-id'));
+          });
+        });
+
+        main.querySelectorAll('[data-action="drawer-move"]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            openDrawerMoveModal(btn.getAttribute('data-entity-type'), btn.getAttribute('data-entity-id'));
+          });
+        });
+
+        main.querySelectorAll('[data-action="reset-drawer"]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-entity-id');
+            openConfirmModal('تصفير درج النقدية', 'هل أنت متأكد من تصفير رصيد درج النقدية لهذا القسم إلى 0.00 ج.م؟', () => {
+              state.departments[id].drawer = 0;
+              saveState();
+              showToast('تم تصفير الدرج بنجاح', 'success');
+              render();
+            });
+          });
+        });
+
+        main.querySelectorAll('[data-action="add-item"]').forEach(btn => {
+          btn.addEventListener('click', () => openItemModal(btn.getAttribute('data-dept')));
+        });
+
+        main.querySelectorAll('[data-action="edit-item"]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const deptId = btn.getAttribute('data-dept');
+            const itemId = btn.getAttribute('data-item-id');
+            const item = state.departments[deptId].items.find(i => i.id === itemId);
+            if (item) openItemModal(deptId, item);
+          });
+        });
+
+        main.querySelectorAll('[data-action="delete-item"]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const deptId = btn.getAttribute('data-dept');
+            const itemId = btn.getAttribute('data-item-id');
+            openConfirmModal('تأكيد الحذف', 'هل أنت متأكد من حذف هذا السجل نهائياً؟', () => {
+              state.departments[deptId].items = state.departments[deptId].items.filter(i => i.id !== itemId);
+              saveState();
+              showToast('تم الحذف بنجاح', 'success');
+              render();
+            });
+          });
+        });
+
+        main.querySelectorAll('[data-action="quick-sell-item"]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            executeQuickSell(btn.getAttribute('data-dept'), btn.getAttribute('data-item-id'));
+          });
+        });
+
+        const deptBarcodeForm = main.querySelector('#dept-barcode-sell-form');
+        if (deptBarcodeForm) {
+          deptBarcodeForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = main.querySelector('#dept-barcode-sell-input');
+            handleBarcodeScan(input.value, deptBarcodeForm.getAttribute('data-dept'));
+            input.value = '';
+          });
+        }
+
+        main.querySelectorAll('[data-action="add-mobile-sale"]').forEach(btn => {
+          btn.addEventListener('click', () => openMobileSaleModal());
+        });
+
+        main.querySelectorAll('[data-action="edit-mobile-sale"]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const itemId = btn.getAttribute('data-item-id');
+            const sale = state.departments.mobiles_sales.items.find(s => s.id === itemId);
+            if (sale) openMobileSaleModal(sale);
+          });
+        });
+
+        const msBarcodeForm = main.querySelector('#mobile-sale-barcode-form');
+        if (msBarcodeForm) {
+          msBarcodeForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = main.querySelector('#mobile-sale-barcode-input');
+            handleBarcodeScan(input.value, 'mobiles_inventory');
+            input.value = '';
+          });
+        }
+
+        main.querySelectorAll('[data-action="add-vf-tx"]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            openVfTxModal(btn.getAttribute('data-line-id'), btn.getAttribute('data-tx-type'));
+          });
+        });
+
+        main.querySelectorAll('[data-action="edit-vf-tx"]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const lineId = btn.getAttribute('data-line-id');
+            const txId = btn.getAttribute('data-tx-id');
+            const line = state.vodafoneLines.find(l => l.id === lineId);
+            const tx = line.transactions.find(t => t.id === txId);
+            if (tx) openVfTxModal(lineId, tx.txType, tx);
+          });
+        });
+
+        main.querySelectorAll('[data-action="delete-vf-tx"]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const lineId = btn.getAttribute('data-line-id');
+            const txId = btn.getAttribute('data-tx-id');
+            openConfirmModal('تأكيد حذف العملية', 'هل تريد حذف هذه العملية من سجل الخط؟', () => {
+              const line = state.vodafoneLines.find(l => l.id === lineId);
+              line.transactions = line.transactions.filter(t => t.id !== txId);
+              saveState();
+              showToast('تم حذف العملية بنجاح', 'success');
+              render();
+            });
+          });
+        });
+
+        main.querySelectorAll('[data-action="edit-vf-phone"]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const line = state.vodafoneLines.find(l => l.id === btn.getAttribute('data-line-id'));
+            openModal(`تعيين رقم ${line.name}`, `
+              <form id="vf-phone-form" class="flex flex-col gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-light-on-surface">رقم الهاتف</span>
+                  <input id="vf-phone-input" type="tel" value="${esc(line.phoneNumber)}" placeholder="010xxxxxxxx" class="rounded border border-light-outline-variant px-gutter-md py-2 font-mono text-mono-md">
+                </label>
+                <div class="flex items-center justify-end gap-gutter-sm">
+                  <button type="button" id="cancel-modal" class="px-gutter-md py-2 rounded border border-light-outline-variant font-label text-label-md">إلغاء</button>
+                  <button type="submit" class="px-gutter-md py-2 rounded bg-royal-blue text-light-on-primary font-label text-label-md">حفظ الرقم</button>
+                </div>
+              </form>
+            `, (panel) => {
+              panel.querySelector('#cancel-modal').addEventListener('click', closeModal);
+              panel.querySelector('#vf-phone-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                line.phoneNumber = panel.querySelector('#vf-phone-input').value.trim();
+                saveState();
+                closeModal();
+                showToast('تم حفظ رقم الخط', 'success');
+                render();
+              });
+            });
+          });
+        });
+      }
+
+      function render() {
+        renderSidebar();
+        const meta = getCurrentDeptMeta();
+        document.getElementById('header-dept-icon').textContent = meta.icon;
+        document.getElementById('header-dept-title').textContent = meta.name;
+        document.getElementById('header-dept-subtitle').textContent = meta.subtitle;
+
+        const main = document.getElementById('main-content');
+        if (meta.type === 'overview') {
+          main.innerHTML = renderOverviewPage();
+        } else if (meta.type === 'mobiles_sales') {
+          main.innerHTML = renderMobileSalesPage(meta);
+        } else if (meta.type === 'vodafone_line') {
+          main.innerHTML = renderVodafoneLinePage(meta);
+        } else {
+          main.innerHTML = renderInventoryPage(meta);
+        }
+
+        attachEvents();
+      }
+
+      document.getElementById('global-barcode-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('global-barcode-input');
+        handleBarcodeScan(input.value);
+        input.value = '';
+      });
+
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => {
+          document.getElementById('sidebar-nav').classList.toggle('hidden');
+        });
+      }
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

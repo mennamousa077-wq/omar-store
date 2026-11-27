@@ -1,0 +1,72 @@
+/* Omar Store — Telecom Central & Mobile Store POS Styles */
+
+:root {
+  --navy-deep: #0F172A;
+  --navy-surface: #1E293B;
+  --navy-border: #334155;
+  --royal-blue: #2563EB;
+  --royal-blue-bright: #3B82F6;
+  --royal-blue-tint: #EFF6FF;
+  --slate-canvas: #F8FAFC;
+}
+
+html,
+body {
+  font-family: 'Cairo', sans-serif;
+  background-color: var(--slate-canvas);
+  color: #0F172A;
+}
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars for sidebar and tables */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+#sidebar ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+/* Modal animation */
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-enter {
+  animation: modalEnter 180ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
