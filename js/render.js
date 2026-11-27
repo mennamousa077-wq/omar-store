@@ -159,7 +159,8 @@ export function renderOverviewPage() {
     "mobiles_sales",
     "chargers_cables",
     "headphones",
-    "speakers"
+    "speakers",
+    "screens"
   ];
   let totalCapital = 0;
   let totalStock = 0;

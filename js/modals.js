@@ -536,7 +536,7 @@ export function handleBarcodeScan(code, targetDeptId = null) {
 
   const searchDepts = targetDeptId
     ? [targetDeptId]
-    : ["accessories", "mobiles_inventory", "chargers_cables", "headphones", "speakers"];
+    : ["accessories", "mobiles_inventory", "chargers_cables", "headphones", "speakers", "screens"];
 
   for (const dId of searchDepts) {
     const dept = state.departments[dId];

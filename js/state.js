@@ -55,6 +55,14 @@ export const DEPARTMENTS = [
     icon: "speaker",
     type: "tabbed_inventory",
     tabs: ["صب صغير", "صب وسط", "صب كبير"]
+  },
+  {
+    id: "screens",
+    name: "قسم الاسكرينات",
+    shortName: "الاسكرينات",
+    subtitle: "إدارة مخزون ومبيعات اسكرينات الحماية",
+    icon: "smartphone",
+    type: "inventory"
   }
 ];
 
@@ -64,7 +72,8 @@ export const DEPT_IDS = [
   "mobiles_sales",
   "chargers_cables",
   "headphones",
-  "speakers"
+  "speakers",
+  "screens"
 ];
 
 export function createInitialData() {
@@ -119,6 +128,17 @@ function loadLocalState() {
         Array.isArray(parsed.vodafoneLines) &&
         parsed.vodafoneLines.length === 18
       ) {
+        DEPT_IDS.forEach((id) => {
+          if (!parsed.departments[id]) {
+            parsed.departments[id] = {
+              capital: 0,
+              drawer: 0,
+              profit: 0,
+              items: [],
+              drawerLogs: []
+            };
+          }
+        });
         return parsed;
       }
     }
