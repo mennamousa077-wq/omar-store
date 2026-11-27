@@ -536,7 +536,7 @@ export function handleBarcodeScan(code, targetDeptId = null) {
 
   const searchDepts = targetDeptId
     ? [targetDeptId]
-    : ["accessories", "mobiles_inventory", "chargers_cables", "headphones", "speakers", "screens"];
+    : ["accessories", "chargers_cables", "headphones", "speakers", "screens"];
 
   for (const dId of searchDepts) {
     const dept = state.departments[dId];
@@ -545,19 +545,6 @@ export function handleBarcodeScan(code, targetDeptId = null) {
       (i) => i.barcode && i.barcode.toLowerCase() === trimmed.toLowerCase()
     );
     if (found) {
-      if (state.activePage === "mobiles_sales" && dId === "mobiles_inventory") {
-        if (Number(found.qty) > 0) {
-          found.qty = Number(found.qty) - 1;
-          openMobileSaleModal(null, {
-            barcode: found.barcode,
-            deviceModel: found.name,
-            salePrice: found.sellPrice,
-            purchasePrice: found.purchasePrice
-          });
-          saveState();
-          return;
-        }
-      }
       executeQuickSell(dId, found.id);
       return;
     }

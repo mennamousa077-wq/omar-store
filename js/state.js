@@ -18,13 +18,6 @@ export const DEPARTMENTS = [
     type: "inventory"
   },
   {
-    id: "mobiles_inventory",
-    name: "الموبايلات",
-    subtitle: "مخزون الأجهزة والهواتف الذكية",
-    icon: "phone_android",
-    type: "mobiles_inv"
-  },
-  {
     id: "mobiles_sales",
     name: "مبيعات التليفونات",
     subtitle: "سجل وفواتير مبيعات الهواتف",
@@ -68,7 +61,6 @@ export const DEPARTMENTS = [
 
 export const DEPT_IDS = [
   "accessories",
-  "mobiles_inventory",
   "mobiles_sales",
   "chargers_cables",
   "headphones",

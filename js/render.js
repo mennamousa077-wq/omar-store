@@ -155,7 +155,6 @@ export function renderFinancialStrip(config) {
 export function renderOverviewPage() {
   const deptOrder = [
     "accessories",
-    "mobiles_inventory",
     "mobiles_sales",
     "chargers_cables",
     "headphones",

@@ -181,8 +181,11 @@ function attachEvents() {
     msBarcodeForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const input = main.querySelector("#mobile-sale-barcode-input");
-      handleBarcodeScan(input.value, "mobiles_inventory");
-      input.value = "";
+      const code = input.value.trim();
+      if (code) {
+        openMobileSaleModal(null, { barcode: code });
+        input.value = "";
+      }
     });
   }
 
