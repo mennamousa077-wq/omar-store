@@ -422,6 +422,9 @@ export function renderInventoryPage(meta) {
 
       <form id="dept-barcode-sell-form" data-dept="${meta.id}" class="flex items-center gap-gutter-xs w-full sm:w-auto">
         <input type="text" id="dept-barcode-sell-input" placeholder="بيع سريع بالباركود..." class="rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-1.5 font-mono text-mono-md text-light-on-surface placeholder:text-light-outline focus:border-royal-blue focus:ring-1 focus:ring-royal-blue">
+        <button type="button" data-action="camera-scan-dept" data-dept="${meta.id}" title="مسح بالكاميرا" class="px-2 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low text-royal-blue hover:bg-light-surface-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]">photo_camera</span>
+        </button>
         <button type="submit" class="px-gutter-md py-1.5 rounded bg-navy-deep text-light-inverse-on-surface font-label text-label-md hover:bg-navy-surface">بيع بالباركود</button>
       </form>
     </section>
@@ -521,6 +524,9 @@ export function renderMobileSalesPage() {
 
       <form id="mobile-sale-barcode-form" class="flex items-center gap-gutter-xs w-full sm:w-auto">
         <input type="text" id="mobile-sale-barcode-input" placeholder="امسح IMEI / باركود الهاتف..." class="rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-1.5 font-mono text-mono-md text-light-on-surface placeholder:text-light-outline focus:border-royal-blue focus:ring-1 focus:ring-royal-blue">
+        <button type="button" id="ms-camera-scan-btn-bar" title="مسح بالكاميرا" class="px-2 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low text-royal-blue hover:bg-light-surface-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]">photo_camera</span>
+        </button>
         <button type="submit" class="px-gutter-md py-1.5 rounded bg-navy-deep text-light-inverse-on-surface font-label text-label-md hover:bg-navy-surface">بيع بالباركود</button>
       </form>
     </section>

@@ -107,6 +107,7 @@
   </script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-royal-blue selection:text-light-on-primary">
@@ -166,6 +167,9 @@
               <span class="material-symbols-outlined absolute right-3 text-royal-blue-bright text-[20px]" aria-hidden="true">qr_code_scanner</span>
               <input id="global-barcode-input" type="text" placeholder="إدخال / مسح الباركود للبيع السريع أو الإضافة..." autocomplete="off" class="w-full rounded bg-navy-deep border border-navy-border pr-10 pl-gutter-md py-2 font-mono text-mono-md text-light-inverse-on-surface placeholder:text-light-outline focus:border-royal-blue-bright focus:ring-1 focus:ring-royal-blue-bright">
             </div>
+            <button type="button" id="global-camera-scan-btn" title="مسح الباركود بالكاميرا" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-2 rounded bg-navy-deep border border-navy-border text-light-inverse-on-surface hover:border-royal-blue-bright hover:text-royal-blue-bright transition-colors duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_camera</span>
+            </button>
             <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded bg-royal-blue text-light-on-primary hover:bg-royal-blue-bright transition-colors duration-state-change shrink-0">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">barcode_reader</span>
               <span class="font-label text-label-md">مسح / تنفيذ</span>

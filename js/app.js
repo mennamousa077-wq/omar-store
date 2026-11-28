@@ -30,6 +30,7 @@ import {
   handleBarcodeScan
 } from "./modals.js";
 import { initFirebaseSync } from "./firebase-service.js";
+import { initHardwareScannerListener, openCameraScanner } from "./barcode.js";
 
 function syncSubTabForPage(meta) {
   if (meta && meta.tabs && meta.tabs.length > 0) {
@@ -164,6 +165,13 @@ function attachEvents() {
     });
   }
 
+  main.querySelectorAll('[data-action="camera-scan-dept"]').forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const deptId = btn.getAttribute("data-dept");
+      openCameraScanner((code) => handleBarcodeScan(code, deptId));
+    });
+  });
+
   main.querySelectorAll('[data-action="add-mobile-sale"]').forEach((btn) => {
     btn.addEventListener("click", () => openMobileSaleModal());
   });
@@ -186,6 +194,13 @@ function attachEvents() {
         openMobileSaleModal(null, { barcode: code });
         input.value = "";
       }
+    });
+  }
+
+  const msCamBtn = main.querySelector("#ms-camera-scan-btn-bar");
+  if (msCamBtn) {
+    msCamBtn.addEventListener("click", () => {
+      openCameraScanner((code) => openMobileSaleModal(null, { barcode: code }));
     });
   }
 
@@ -275,6 +290,15 @@ function bootstrap() {
       input.value = "";
     });
   }
+
+  const globalCamBtn = document.getElementById("global-camera-scan-btn");
+  if (globalCamBtn) {
+    globalCamBtn.addEventListener("click", () => {
+      openCameraScanner((code) => handleBarcodeScan(code));
+    });
+  }
+
+  initHardwareScannerListener((code) => handleBarcodeScan(code));
 
   const mobileMenuBtn = document.getElementById("mobile-menu-btn");
   if (mobileMenuBtn) {

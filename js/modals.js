@@ -8,6 +8,7 @@ import {
   saveState,
   getCurrentDeptMeta
 } from "./state.js";
+import { openCameraScanner, playScanBeep } from "./barcode.js";
 
 let rerenderCallback = () => {};
 
@@ -229,7 +230,12 @@ export function openItemModal(deptId, existingItem = null, prefillBarcode = "") 
         }
         <label class="flex flex-col gap-gutter-xs">
           <span class="font-label text-label-md text-light-on-surface">${isMobiles ? "IMEI / الباركود" : "الباركود"}</span>
-          <input id="item-barcode" type="text" value="${esc(existingItem ? existingItem.barcode : prefillBarcode)}" placeholder="امسح أو اكتب الباركود..." class="rounded border border-light-outline-variant px-gutter-md py-2 font-mono text-mono-md">
+          <div class="flex items-center gap-gutter-xs">
+            <input id="item-barcode" type="text" value="${esc(existingItem ? existingItem.barcode : prefillBarcode)}" placeholder="امسح أو اكتب الباركود..." class="flex-1 rounded border border-light-outline-variant px-gutter-md py-2 font-mono text-mono-md">
+            <button type="button" id="item-camera-scan-btn" title="مسح بالكاميرا" class="px-gutter-sm py-2 rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container text-royal-blue flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">photo_camera</span>
+            </button>
+          </div>
         </label>
         <label class="flex flex-col gap-gutter-xs">
           <span class="font-label text-label-md text-light-on-surface">${isMobiles ? "الماركة والموديل" : "اسم الصنف"}</span>
@@ -277,6 +283,12 @@ export function openItemModal(deptId, existingItem = null, prefillBarcode = "") 
     `,
     (panel) => {
       panel.querySelector("#cancel-modal").addEventListener("click", closeModal);
+      panel.querySelector("#item-camera-scan-btn")?.addEventListener("click", () => {
+        openCameraScanner((code) => {
+          const input = panel.querySelector("#item-barcode");
+          if (input) input.value = code;
+        });
+      });
       panel.querySelector("#item-form").addEventListener("submit", (e) => {
         e.preventDefault();
         const dept = state.departments[deptId];
@@ -318,9 +330,14 @@ export function openMobileSaleModal(existingSale = null, prefill = {}) {
         </label>
         <label class="flex flex-col gap-gutter-xs">
           <span class="font-label text-label-md text-light-on-surface">IMEI / الباركود</span>
-          <input id="ms-barcode" type="text" value="${esc(
-            existingSale ? existingSale.barcode : prefill.barcode || ""
-          )}" placeholder="امسح IMEI أو الباركود" class="rounded border border-light-outline-variant px-gutter-md py-2 font-mono text-mono-md">
+          <div class="flex items-center gap-gutter-xs">
+            <input id="ms-barcode" type="text" value="${esc(
+              existingSale ? existingSale.barcode : prefill.barcode || ""
+            )}" placeholder="امسح IMEI أو الباركود" class="flex-1 rounded border border-light-outline-variant px-gutter-md py-2 font-mono text-mono-md">
+            <button type="button" id="ms-camera-scan-btn" title="مسح بالكاميرا" class="px-gutter-sm py-2 rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container text-royal-blue flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">photo_camera</span>
+            </button>
+          </div>
         </label>
         <label class="flex flex-col gap-gutter-xs">
           <span class="font-label text-label-md text-light-on-surface">موديل الهاتف</span>
@@ -356,6 +373,12 @@ export function openMobileSaleModal(existingSale = null, prefill = {}) {
     `,
     (panel) => {
       panel.querySelector("#cancel-modal").addEventListener("click", closeModal);
+      panel.querySelector("#ms-camera-scan-btn")?.addEventListener("click", () => {
+        openCameraScanner((code) => {
+          const input = panel.querySelector("#ms-barcode");
+          if (input) input.value = code;
+        });
+      });
       panel.querySelector("#mobile-sale-form").addEventListener("submit", (e) => {
         e.preventDefault();
         const dept = state.departments.mobiles_sales;
@@ -526,6 +549,7 @@ export function executeQuickSell(deptId, itemId) {
   dept.drawer = (Number(dept.drawer) || 0) + sell;
   dept.profit = (Number(dept.profit) || 0) + (sell - buy);
   saveState();
+  playScanBeep(true);
   showToast(`تم بيع "${item.name}" وإضافة ${fmt(sell)} إلى درج القسم`, "success");
   rerenderCallback();
 }
@@ -553,7 +577,10 @@ export function handleBarcodeScan(code, targetDeptId = null) {
   const currentMeta = getCurrentDeptMeta();
   if (["inventory", "mobiles_inv", "tabbed_inventory"].includes(currentMeta.type)) {
     openItemModal(currentMeta.id, null, trimmed);
+  } else if (currentMeta.type === "mobiles_sales") {
+    openMobileSaleModal(null, { barcode: trimmed });
   } else {
+    playScanBeep(false);
     showToast(`لم يتم العثور على باركود: ${trimmed}`, "error");
   }
 }
